@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>{% if object %}Edit{% else %}Add{% endif %} Camera</title></head>
+  <body>
+    <h1>{% if object %}Edit{% else %}Add{% endif %} Camera</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{% if object %}Update{% else %}Save{% endif %}</button>
+      <a href="{% url 'camera_list' %}">Cancel</a>
+    </form>
+  </body>
+</html>

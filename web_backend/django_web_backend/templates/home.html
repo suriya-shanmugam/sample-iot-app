@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Home</title></head>
+  <body>
+    <h1>Welcome</h1>
+    {% if user.is_authenticated %}
+      <p>Hi {{ user.email }}!</p>
+      <p><a href="{% url 'account_logout' %}">Log out</a> | <a href="{% url 'dashboard' %}">Dashboard</a></p>
+      <a href="{% url 'camera_list' %}">My Cameras</a>
+        &nbsp;|&nbsp;
+      <a href="{% url 'camera_add' %}" style="padding:8px 12px; border:1px solid #333; border-radius:6px;">➕ Add Camera</a>
+    {% else %}
+      {% load socialaccount %}
+      <a href="/accounts/google/login/">Continue with Google</a>
+    {% endif %}
+  </body>
+</html>

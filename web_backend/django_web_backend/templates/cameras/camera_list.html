@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>My Cameras</title></head>
+  <body>
+    <h1>My Cameras</h1>
+    <p><a href="{% url 'camera_add' %}">➕ Add Camera</a> | <a href="{% url 'home' %}">Home</a></p>
+
+    {% if cameras %}
+      <ul>
+        {% for cam in cameras %}
+          <li>
+            <strong>{{ cam.name }}</strong><br/>
+            <!--<code>{{ cam.url }}</code><br/>-->
+            <img src="{{ cam.url }}" style="max-width:100%" />
+            <small>Added {{ cam.created_at }}</small><br/>
+            <a href="{% url 'camera_edit' cam.pk %}">Edit</a>
+            |
+            <a href="{% url 'camera_delete' cam.pk %}">Delete</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No cameras yet.</p>
+    {% endif %}
+  </body>
+</html>
